@@ -1,0 +1,41 @@
+---
+import { anchors, waitlistCta } from '@config/site';
+import { plans, annualSavings, getPlan } from '@domain/pricing';
+import { formatCad } from '@domain/money';
+
+const saving = annualSavings(getPlan('core-monthly'), getPlan('core-annual'));
+---
+<section id={anchors.pricing} class="section" aria-labelledby="pricing-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="pricing-title">Simple pricing</h2>
+      <p class="body-lg muted">One app, every feature. Students pay less.</p>
+    </div>
+    <ul class="plans">
+      {plans.map((plan) => (
+        <li class="st-card plan">
+          <div class="plan-top">
+            <h3>{plan.name}</h3>
+            {plan.requiresStudentVerification && <span class="st-badge st-badge-accent">For students</span>}
+          </div>
+          <p class="figure">{formatCad(plan.price)}<span class="plan-period label muted"> /{plan.period}</span></p>
+          <p class="st-card-meta">{plan.audience}</p>
+          {plan.id === 'core-annual' && <p class="label plan-saving">Saves {formatCad(saving)} a year</p>}
+        </li>
+      ))}
+    </ul>
+    <p class="pricing-foot label muted">Prices in Canadian dollars. <a class="st-link" href={waitlistCta.href}>{waitlistCta.label}</a></p>
+  </div>
+</section>
+
+<style>
+  .section-head { display: flex; flex-direction: column; gap: var(--space-12); margin-bottom: var(--space-48); max-width: 640px; }
+  .plans { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-16); }
+  .plan { display: flex; flex-direction: column; gap: var(--space-12); }
+  .plan-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); }
+  .plan-period { font-size: 14px; letter-spacing: 0; }
+  .plan-saving { color: var(--gain); }
+  .pricing-foot { margin-top: var(--space-24); display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-8); }
+  @media (max-width: 1023px) { .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 639px) { .plans { grid-template-columns: 1fr; } }
+</style>

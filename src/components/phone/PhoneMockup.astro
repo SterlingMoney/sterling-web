@@ -1,0 +1,41 @@
+---
+/**
+ * Phone frame. Shows `screen` if given, otherwise a blank screen.
+ * Screens are swapped by the story script through data-screen-src.
+ */
+interface Props { screen?: { src: string; alt: string } | null; class?: string }
+const { screen = null, class: extra = '' } = Astro.props;
+---
+<div class:list={['phone', extra]} data-phone>
+  <div class="phone-island" aria-hidden="true"></div>
+  <div class="phone-screen">
+    {screen ? (
+      <img src={screen.src} alt={screen.alt} data-phone-img />
+    ) : (
+      <img alt="" hidden data-phone-img />
+    )}
+  </div>
+</div>
+
+<style>
+  .phone {
+    --phone-h: var(--phone-size, 740px);
+    position: relative;
+    height: var(--phone-h);
+    aspect-ratio: 360 / 740;
+    padding: calc(var(--phone-h) * 0.016);
+    background: var(--ink);
+    border-radius: calc(var(--phone-h) * 0.076);
+    box-shadow: var(--shadow-raised);
+  }
+  .phone-island {
+    position: absolute; z-index: 2; top: 3.2%; left: 50%; transform: translateX(-50%);
+    width: 30%; height: 4%; background: var(--ink); border-radius: var(--radius-pill);
+  }
+  .phone-screen {
+    width: 100%; height: 100%; overflow: hidden;
+    background: var(--surface);
+    border-radius: calc(var(--phone-h) * 0.062);
+  }
+  .phone-screen img { width: 100%; height: 100%; object-fit: cover; }
+</style>

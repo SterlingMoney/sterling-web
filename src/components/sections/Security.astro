@@ -1,0 +1,28 @@
+---
+import { anchors } from '@config/site';
+import { securityPoints } from '@content/security';
+---
+<section id={anchors.security} class="section" aria-labelledby="security-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="security-title">Your money stays yours</h2>
+      <p class="body-lg muted">How Sterling looks after your accounts and your data.</p>
+    </div>
+    <ul class="points">
+      {securityPoints.map((point) => (
+        <li class="st-card">
+          <h3>{point.title}</h3>
+          <p class="muted point-body">{point.body}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .section-head { display: flex; flex-direction: column; gap: var(--space-12); margin-bottom: var(--space-48); max-width: 640px; }
+  .points { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-16); }
+  .point-body { margin-top: var(--space-8); }
+  @media (max-width: 1023px) { .points { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 639px) { .points { grid-template-columns: 1fr; } }
+</style>

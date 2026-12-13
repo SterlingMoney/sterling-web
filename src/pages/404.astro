@@ -1,0 +1,17 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Button from '@components/ui/Button.astro';
+---
+<BaseLayout title="Page not found · Sterling">
+  <section class="section">
+    <div class="container notfound">
+      <h1>We can’t find that page</h1>
+      <p class="body-lg muted">It may have moved. Head back to the home page.</p>
+      <Button href="/" variant="primary">Go home</Button>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-24); min-height: 50vh; justify-content: center; }
+</style>

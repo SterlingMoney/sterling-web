@@ -1,0 +1,49 @@
+---
+/**
+ * Account deletion request page, required by Apple and Google for apps with sign-up.
+ * Requests go by email to the team; copy lives in src/content/accountDeletion.ts.
+ */
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Button from '@components/ui/Button.astro';
+import { accountDeletion as copy } from '@content/accountDeletion';
+
+const mailto = `mailto:${copy.contactEmail}?subject=${encodeURIComponent(copy.emailSubject)}&body=${encodeURIComponent(copy.emailBody)}`;
+---
+<BaseLayout title="Delete your account · Sterling" description="How to ask Sterling to delete your account and associated data.">
+  <section class="section">
+    <div class="container">
+      <article class="st-card page">
+        <h1>{copy.title}</h1>
+        <p class="body-lg muted">{copy.intro}</p>
+
+        <div class="action">
+          <Button href={mailto} variant="primary" size="lg">Email a deletion request</Button>
+          <p class="st-help">
+            Opens your email app addressed to <a class="inline" href={`mailto:${copy.contactEmail}`}>{copy.contactEmail}</a>.
+            If it doesn’t open, write to that address with the subject “{copy.emailSubject}”.
+          </p>
+        </div>
+
+        <h2>What happens when your account is deleted</h2>
+        <ul>
+          {copy.whatHappens.map((item) => <li>{item}</li>)}
+        </ul>
+        <p class="muted">{copy.plaidNote}</p>
+        <p class="muted">More detail is in section 10 of our <a class="inline" href="/privacy">privacy policy</a>.</p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page { max-width: 760px; margin-inline: auto; padding: var(--space-48); display: flex; flex-direction: column; gap: var(--space-16); }
+  h2 { font-size: 28px; margin-top: var(--space-32); }
+  .action { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-12); margin-block: var(--space-16); }
+  ul { margin: 0; padding-left: var(--space-24); display: flex; flex-direction: column; gap: var(--space-8); }
+  li { line-height: 1.6; }
+  .inline { color: var(--accent); text-underline-offset: 3px; overflow-wrap: anywhere; }
+  @media (max-width: 639px) {
+    .page { padding: var(--space-24); }
+    h2 { font-size: 24px; }
+  }
+</style>

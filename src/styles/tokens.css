@@ -1,0 +1,65 @@
+/*
+ * Design tokens from the Sterling design system (tokens.json v1).
+ * This file is the only place raw colour, type, space, radius and shadow values live.
+ * Components reference these variables, never hex codes.
+ */
+:root {
+  /* Colour */
+  --bg: #f5f5f5;
+  --surface: #ffffff;
+  --surface-sunken: #ebebeb;
+  --ink: #161718;
+  --ink-muted: #5c5f64;
+  --ink-inverse: #ffffff;
+  --border: #e3e3e3;
+  --border-control: #8a8d93;
+  --action: var(--ink);
+  --action-hover: #2e3034;
+  --accent: #1f5fa6;
+  --accent-tint: #e6eef8;
+  --silver: #c8cacd;
+  --gain: #2b5c50;
+  --gain-tint: #e4eeea;
+  --loss: #b0441b;
+  --loss-tint: #f9e9e1;
+  --warning: #7f5300;
+  --warning-tint: #fbf0d6;
+  --focus: var(--ink);
+
+  /* Type */
+  --font-display: Jost, Futura, "Futura PT", "Century Gothic", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans Variable", "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Space */
+  --space-2: 2px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-96: 96px;
+  --space-160: 160px;
+
+  /* Shape and depth */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+  --shadow-card: rgba(16, 24, 40, 0.1) 0px 1px 4px 0px, rgba(16, 24, 40, 0.06) 0px 1px 2px 0px;
+  --shadow-raised: rgba(16, 24, 40, 0.12) 0px 8px 24px -4px, rgba(16, 24, 40, 0.06) 0px 2px 6px 0px;
+
+  /* Motion */
+  --ease-press: 100ms ease-in;
+  --ease-toggle: 200ms ease-in-out;
+  --ease-page: 350ms cubic-bezier(0.24, 0.97, 0.64, 1);
+
+  /* Layout */
+  --content-max: 1280px;
+  --gutter: var(--space-32);
+}
+
+@media (max-width: 639px) {
+  :root { --gutter: var(--space-16); }
+}

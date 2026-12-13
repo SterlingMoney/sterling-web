@@ -1,0 +1,16 @@
+---
+/** Home page: composition only. Each section owns its own markup and styles. */
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Opening from '@components/sections/Opening.astro';
+import Journey from '@components/sections/Journey.astro';
+import Pricing from '@components/sections/Pricing.astro';
+import Security from '@components/sections/Security.astro';
+import Faq from '@components/sections/Faq.astro';
+---
+<BaseLayout>
+  <Opening />
+  <Journey />
+  <Pricing />
+  <Security />
+  <Faq />
+</BaseLayout>

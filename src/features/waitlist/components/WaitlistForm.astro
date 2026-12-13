@@ -1,0 +1,55 @@
+---
+/**
+ * Waitlist form (UI only). It posts to /api/waitlist; all rules live in the service.
+ * The script only adds inline feedback; validation messages come from the server.
+ */
+import Button from '@components/ui/Button.astro';
+interface Props { id?: string }
+const { id = 'waitlist-form' } = Astro.props;
+---
+<form class="waitlist" method="post" action="/api/waitlist" novalidate data-waitlist-form id={id}>
+  <div class="st-field">
+    <label class="st-label" for={`${id}-email`}>Email address</label>
+    <div class="waitlist-row">
+      <input
+        class="st-input"
+        id={`${id}-email`}
+        name="email"
+        type="email"
+        autocomplete="email"
+        inputmode="email"
+        required
+        placeholder="name@example.ca"
+        aria-describedby={`${id}-status`}
+      />
+      <Button type="submit" variant="primary" size="lg">Join the waitlist</Button>
+    </div>
+  </div>
+  <label class="waitlist-check">
+    <input type="checkbox" name="isStudent" />
+    <span>I’m a student</span>
+  </label>
+  <div class="waitlist-honeypot" aria-hidden="true">
+    <label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+  </div>
+  <p class="st-help" id={`${id}-status`} role="status" aria-live="polite" data-waitlist-status>
+    We’ll only email you about Sterling’s launch.
+  </p>
+</form>
+
+<script>
+  import { initWaitlistForms } from '../client';
+  initWaitlistForms();
+</script>
+
+<style>
+  .waitlist { display: flex; flex-direction: column; gap: var(--space-16); max-width: 520px; }
+  .waitlist-row { display: flex; gap: var(--space-8); }
+  .waitlist-row .st-input { flex: 1; min-width: 0; }
+  .waitlist-check { display: inline-flex; align-items: center; gap: var(--space-8); min-height: 44px; font-size: 16px; cursor: pointer; align-self: flex-start; }
+  .waitlist-check input { width: 20px; height: 20px; accent-color: var(--ink); margin: 0; }
+  .waitlist-honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  [data-waitlist-status][data-tone='error'] { color: var(--loss); }
+  [data-waitlist-status][data-tone='success'] { color: var(--gain); }
+  @media (max-width: 479px) { .waitlist-row { flex-direction: column; } }
+</style>

@@ -1,0 +1,38 @@
+---
+/**
+ * Privacy policy. The text lives in src/content/legal/privacy.md so it can be edited
+ * like a document; this page only lays it out.
+ */
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { Content } from '../content/legal/privacy.md';
+---
+<BaseLayout
+  title="Privacy policy · Sterling"
+  description="How Sterling collects, uses, protects and shares your information, and the choices you have."
+>
+  <section class="section">
+    <div class="container">
+      <article class="st-card legal">
+        <Content />
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal { max-width: 760px; margin-inline: auto; padding: var(--space-48); }
+  .legal :global(h1) { margin-bottom: var(--space-16); }
+  .legal :global(h2) { font-size: 28px; margin-top: var(--space-48); margin-bottom: var(--space-16); }
+  .legal :global(h3) { margin-top: var(--space-32); margin-bottom: var(--space-12); }
+  .legal :global(p), .legal :global(li) { color: var(--ink); line-height: 1.6; }
+  .legal :global(p) { margin-bottom: var(--space-16); }
+  .legal :global(ul), .legal :global(ol) { margin: 0 0 var(--space-16); padding-left: var(--space-24); }
+  .legal :global(li + li) { margin-top: var(--space-6); }
+  .legal :global(hr) { border: 0; border-top: 1px solid var(--border); margin: var(--space-32) 0 0; }
+  .legal :global(a) { color: var(--accent); text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .legal :global(strong) { font-weight: 600; }
+  @media (max-width: 639px) {
+    .legal { padding: var(--space-24); }
+    .legal :global(h2) { font-size: 24px; }
+  }
+</style>

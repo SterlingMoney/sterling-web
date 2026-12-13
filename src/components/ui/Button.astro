@@ -1,0 +1,20 @@
+---
+/** Design-system button. Renders a link when given href, otherwise a button. */
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'ghost';
+  size?: 'md' | 'lg';
+  type?: 'button' | 'submit';
+  class?: string;
+  [key: string]: unknown;
+}
+const { href, variant = 'secondary', size = 'md', type = 'button', class: extra = '', ...rest } = Astro.props;
+const classes = ['st-btn', variant === 'primary' && 'st-btn-primary', variant === 'ghost' && 'st-btn-ghost', size === 'lg' && 'st-btn-lg', extra]
+  .filter(Boolean)
+  .join(' ');
+---
+{href ? (
+  <a href={href} class={classes} {...rest}><slot /></a>
+) : (
+  <button type={type} class={classes} {...rest}><slot /></button>
+)}

@@ -1,0 +1,16 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { site } from '@config/site';
+---
+<BaseLayout title="Terms of use · Sterling">
+  <section class="section">
+    <div class="container legal">
+      <h1>Terms of use</h1>
+      <p class="body-lg muted">We're preparing this page. Questions in the meantime? Email <a class="st-link" href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal { display: flex; flex-direction: column; gap: var(--space-24); max-width: 760px; }
+</style>

@@ -6,7 +6,7 @@ export const site = {
   name: 'Sterling',
   url: 'https://sterlingmoney.ca',
   description:
-    'Sterling is a money assistant for Canadians. See every dollar clearly, and ask before you spend.',
+    'Sterling is a personal finance assistant for Canadians. Gain clarity over your finances, ask AI for answers and edits.',
   contactEmail: 'team@sterlingmoney.ca',
   location: 'Calgary, Canada',
 } as const;

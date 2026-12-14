@@ -1,15 +1,15 @@
 ---
-/** Design-system button. Renders a link when given href, otherwise a button. */
+/** Brand button: a pill. One filled (primary) button per screen; labels are verbs in sentence case. */
 interface Props {
   href?: string;
-  variant?: 'primary' | 'secondary' | 'ghost';
-  size?: 'md' | 'lg';
+  variant?: 'primary' | 'secondary' | 'quiet';
+  size?: 'md' | 'sm';
   type?: 'button' | 'submit';
   class?: string;
   [key: string]: unknown;
 }
 const { href, variant = 'secondary', size = 'md', type = 'button', class: extra = '', ...rest } = Astro.props;
-const classes = ['st-btn', variant === 'primary' && 'st-btn-primary', variant === 'ghost' && 'st-btn-ghost', size === 'lg' && 'st-btn-lg', extra]
+const classes = ['st-btn', variant === 'primary' && 'st-btn-primary', variant === 'quiet' && 'st-btn-quiet', size === 'sm' && 'st-btn-sm', extra]
   .filter(Boolean)
   .join(' ');
 ---

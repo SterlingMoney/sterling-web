@@ -1,0 +1,35 @@
+---
+/**
+ * An endless, slow strip of short promises. Screen readers get the list once;
+ * the duplicate that makes the loop seamless is hidden from them.
+ * With reduced motion, the strip stands still and wraps instead.
+ */
+interface Props { items: string[] }
+const { items } = Astro.props;
+---
+<div class="marquee" data-marquee>
+  <h2 class="visually-hidden">What Sterling promises</h2>
+  <div class="marquee-track">
+    <ul class="marquee-list">
+      {items.map((item) => <li>{item}</li>)}
+    </ul>
+    <ul class="marquee-list" aria-hidden="true">
+      {items.map((item) => <li>{item}</li>)}
+    </ul>
+  </div>
+</div>
+
+<style>
+  .marquee { border-top: 1px solid var(--line); overflow: hidden; padding-block: 22px; }
+  .marquee-track { display: flex; width: max-content; animation: marquee 48s linear infinite; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  .marquee-list { display: flex; list-style: none; margin: 0; padding: 0; }
+  .marquee-list li { display: flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap; font: 400 15px/24px var(--sans); color: var(--ink-2); }
+  .marquee-list li::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--control); }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track { animation: none; width: auto; padding-inline: var(--edge); }
+    .marquee-list { flex-wrap: wrap; row-gap: 8px; }
+    .marquee-list[aria-hidden="true"] { display: none; }
+  }
+</style>

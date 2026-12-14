@@ -22,7 +22,7 @@ const { id = 'waitlist-form' } = Astro.props;
         placeholder="name@example.ca"
         aria-describedby={`${id}-status`}
       />
-      <Button type="submit" variant="primary" size="lg">Join the waitlist</Button>
+      <Button type="submit" variant="primary">Join the waitlist</Button>
     </div>
   </div>
   <label class="waitlist-check">
@@ -48,8 +48,9 @@ const { id = 'waitlist-form' } = Astro.props;
   .waitlist-row .st-input { flex: 1; min-width: 0; }
   .waitlist-check { display: inline-flex; align-items: center; gap: var(--space-8); min-height: 44px; font-size: 16px; cursor: pointer; align-self: flex-start; }
   .waitlist-check input { width: 20px; height: 20px; accent-color: var(--ink); margin: 0; }
+  .waitlist .st-input { border-radius: var(--radius-8); }
   .waitlist-honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-  [data-waitlist-status][data-tone='error'] { color: var(--loss); }
-  [data-waitlist-status][data-tone='success'] { color: var(--gain); }
+  [data-waitlist-status][data-tone='error'] { color: var(--negative); }
+  [data-waitlist-status][data-tone='success'] { color: var(--positive); }
   @media (max-width: 479px) { .waitlist-row { flex-direction: column; } }
 </style>

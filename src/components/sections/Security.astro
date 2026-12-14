@@ -2,17 +2,19 @@
 import { anchors } from '@config/site';
 import { securityPoints } from '@content/security';
 ---
-<section id={anchors.security} class="section" aria-labelledby="security-title">
-  <div class="container">
-    <div class="section-head">
+<section id={anchors.security} class="band day" aria-labelledby="security-title">
+  <div class="band-in">
+    <div class="band-head" data-reveal>
+      <p class="label">Security</p>
       <h2 id="security-title">Your money stays yours</h2>
-      <p class="body-lg muted">How Sterling looks after your accounts and your data.</p>
+      <p class="lede">How Sterling looks after your accounts and your data.</p>
     </div>
     <ul class="points">
-      {securityPoints.map((point) => (
-        <li class="st-card">
+      {securityPoints.map((point, i) => (
+        <li data-reveal style={`--reveal-delay:${Math.min(i, 2) * 100}ms`}>
+          <span class="label n">{String(i + 1).padStart(2, '0')}</span>
           <h3>{point.title}</h3>
-          <p class="muted point-body">{point.body}</p>
+          <p class="sm">{point.body}</p>
         </li>
       ))}
     </ul>
@@ -20,9 +22,7 @@ import { securityPoints } from '@content/security';
 </section>
 
 <style>
-  .section-head { display: flex; flex-direction: column; gap: var(--space-12); margin-bottom: var(--space-48); max-width: 640px; }
-  .points { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-16); }
-  .point-body { margin-top: var(--space-8); }
-  @media (max-width: 1023px) { .points { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 639px) { .points { grid-template-columns: 1fr; } }
+  .points { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; }
+  @media (max-width: 860px) { .points { grid-template-columns: minmax(0, 1fr); } }
+  .points li { display: grid; gap: 10px; align-content: start; padding: 20px 0 28px; border-top: 1px solid var(--line); }
 </style>

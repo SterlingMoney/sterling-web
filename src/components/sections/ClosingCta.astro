@@ -1,0 +1,21 @@
+---
+/** The closing call to action, holding the waitlist form. Every "Join the waitlist" link lands here. */
+import { anchors } from '@config/site';
+import { closing } from '@content/home';
+import { WaitlistForm } from '@features/waitlist';
+---
+<section id={anchors.waitlist} class="band night" aria-labelledby="closing-title">
+  <div class="band-in closing-grid">
+    <div class="band-head" data-reveal>
+      <p class="label">{closing.label}</p>
+      <h2 id="closing-title">{closing.title}</h2>
+      <p class="lede">{closing.lede}</p>
+    </div>
+    <div data-reveal style="--reveal-delay:100ms"><WaitlistForm id="waitlist-form" /></div>
+  </div>
+</section>
+
+<style>
+  .closing-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; }
+  @media (max-width: 860px) { .closing-grid { grid-template-columns: minmax(0, 1fr); } }
+</style>

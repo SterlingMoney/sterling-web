@@ -19,7 +19,12 @@ export const securityPoints: SecurityPoint[] = [
     body: 'Sign-in uses multi-factor authentication, so a stolen password alone can’t open your account.',
   },
   {
-    title: 'Manual accounts welcome',
-    body: 'Prefer not to link a bank? Add accounts and transactions by hand and still get every feature.',
+    title: 'You stay in control',
+    // CONFIRM: true only while Sterling has read-only bank access (brand guide: approvals don't move money).
+    body: 'Sterling suggests and you decide. Nothing changes until you approve it, and Sterling never moves your money.',
+  },
+  {
+    title: 'Your data isn’t for sale',
+    body: 'We don’t sell your personal or financial information, and we don’t use it for advertising.',
   },
 ];

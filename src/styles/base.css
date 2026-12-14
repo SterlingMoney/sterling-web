@@ -1,40 +1,46 @@
-/* Global element defaults and type styles. No component styling here. */
-*, *::before, *::after { box-sizing: border-box; }
+/* Global element defaults, type styles and the band layout. No component styling here. */
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
 
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
   margin: 0;
-  font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.5;
+  font: 400 16px/1.55 var(--sans);
   background: var(--bg);
   color: var(--ink);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
 img, svg { display: block; max-width: 100%; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
 
-h1, h2 { font-family: var(--font-display); font-weight: 600; margin: 0; text-wrap: balance; }
-h1 { font-size: 56px; line-height: 1.1; letter-spacing: -0.56px; }
-h2 { font-size: 40px; line-height: 1.15; letter-spacing: -0.4px; }
-h3 { font-family: var(--font-sans); font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -0.1px; margin: 0; }
-p { margin: 0; }
+/* Headings: a light serif, as in the brand guide */
+h1, h2, h3 { font-family: var(--serif); font-weight: 300; letter-spacing: -0.02em; text-wrap: balance; }
+h1 { font-size: clamp(40px, 5.4vw, 68px); line-height: 1.04; }
+h2 { font-size: clamp(32px, 3.8vw, 48px); line-height: 1.1; max-width: 20em; }
+h3 { font-size: 22px; line-height: 1.27; font-weight: 400; letter-spacing: -0.01em; }
 
-@media (max-width: 639px) {
-  h1 { font-size: 40px; }
-  h2 { font-size: 28px; }
+.lede { font-size: 17px; line-height: 1.6; color: var(--ink-2); max-width: 58ch; }
+.sm { font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.label { font: 500 13px/18px var(--sans); color: var(--ink-2); }
+.n { font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+.figure { font: 300 clamp(44px, 5vw, 64px)/1.05 var(--serif); letter-spacing: -0.02em; font-variant-numeric: tabular-nums lining-nums; }
+
+/* Bands: full-width sections that alternate day and night */
+.band { padding: var(--band-pad) var(--edge); border-top: 1px solid var(--line); }
+.band-in {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  border-left: 1px solid var(--line);
+  padding-left: clamp(16px, 2.6vw, 40px);
+  display: grid;
+  gap: clamp(32px, 4vw, 56px);
+  grid-template-columns: minmax(0, 1fr);
 }
-
-.body-lg { font-size: 18px; line-height: 1.5; }
-.label { font-size: 14px; line-height: 1.3; font-weight: 500; letter-spacing: 0.07px; }
-.muted { color: var(--ink-muted); }
-.figure { font-size: 40px; line-height: 1.1; font-weight: 500; letter-spacing: -0.4px; font-variant-numeric: tabular-nums; }
-
-.container { width: 100%; max-width: var(--content-max); margin-inline: auto; padding-inline: var(--gutter); }
-.section { padding-block: var(--space-96); }
-@media (max-width: 639px) { .section { padding-block: var(--space-48); } }
+.band-head { display: grid; gap: 16px; justify-items: start; }
 
 .visually-hidden {
   position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -42,10 +48,18 @@ p { margin: 0; }
 }
 
 .skip-link {
-  position: absolute; left: var(--space-16); top: -100px; z-index: 100;
-  background: var(--surface); color: var(--ink); padding: var(--space-12) var(--space-16);
-  border-radius: var(--radius-md); box-shadow: var(--shadow-raised);
+  position: absolute; left: 16px; top: -100px; z-index: 100;
+  background: var(--surface); color: var(--ink); padding: 12px 16px; border-radius: var(--radius-8);
 }
-.skip-link:focus { top: var(--space-16); }
+.skip-link:focus { top: 16px; }
 
-:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--ai); outline-offset: 3px; }
+
+/* Entrance: content rises 16 px and fades in once, when it scrolls into view */
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes fade { from { opacity: 0; } }
+html[data-js] [data-reveal] { opacity: 0; }
+html[data-js] [data-reveal].is-in { opacity: 1; animation: rise var(--rise-duration) var(--ease-spring) both; animation-delay: var(--reveal-delay, 0ms); }
+@media (prefers-reduced-motion: reduce) {
+  html[data-js] [data-reveal].is-in { animation: fade 150ms linear both; }
+}

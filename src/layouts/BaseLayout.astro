@@ -1,17 +1,22 @@
 ---
 // Fonts are bundled with the site (no Google requests, nothing to block).
-import '@fontsource/jost/500.css';
-import '@fontsource/jost/600.css';
-import '@fontsource-variable/dm-sans/opsz.css';
+// Brand guide: Literata Light and Regular for headings and figures, TASA Orbiter for everything else.
+import '@fontsource/literata/300.css';
+import '@fontsource/literata/400.css';
+import '@fontsource/tasa-orbiter/400.css';
+import '@fontsource/tasa-orbiter/500.css';
+import '@fontsource/tasa-orbiter/600.css';
 import '@styles/tokens.css';
 import '@styles/base.css';
 import '@styles/components.css';
+import '@styles/app-screens.css';
 import Nav from '@components/layout/Nav.astro';
 import Footer from '@components/layout/Footer.astro';
+import Icons from '@components/ui/Icons.astro';
 import { site } from '@config/site';
 
 interface Props { title?: string; description?: string }
-const { title = `${site.name}: see every dollar clearly`, description = site.description } = Astro.props;
+const { title = `${site.name}: your money coach`, description = site.description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).toString();
 ---
 <!doctype html>
@@ -22,19 +27,26 @@ const canonical = new URL(Astro.url.pathname, site.url).toString();
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#f5f5f5" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0A0908" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <script is:inline>document.documentElement.setAttribute('data-js', '');</script>
   </head>
-  <body>
+  <body class="day">
+    <Icons />
     <a class="skip-link" href="#main">Skip to content</a>
     <Nav />
     <main id="main">
       <slot />
     </main>
     <Footer />
+    <script>
+      import { initReveal } from '../scripts/reveal';
+      initReveal();
+    </script>
   </body>
 </html>

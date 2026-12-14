@@ -1,0 +1,67 @@
+/*
+ * Sample app screens shown in the phone mockups.
+ * Taken from the Sterling brand guide's "Three sample screens", scoped under .ph so
+ * nothing here leaks into the rest of the site. Figures are a made-up example person.
+ */
+.ph { width: 100%; max-width: 360px; margin-inline: auto; border-radius: 46px; border: 8px solid #22201F; outline: 1px solid #4A4745; background: var(--bg); color: var(--ink); overflow: hidden; display: flex; flex-direction: column; text-align: left; font: 400 16px/1.5 var(--sans); }
+.ph svg.ic { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.ph .lab { font: 500 13px/18px var(--sans); color: var(--ink-2); }
+.ph .t-money { font: 300 44px/48px var(--serif); letter-spacing: -0.02em; }
+.ph .t-head { font: 400 20px/26px var(--serif); letter-spacing: -0.01em; }
+.ph .t-sec { font: 400 14px/20px var(--sans); }
+.ph .bar0 { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px 4px; font: 600 14px/20px var(--sans); }
+.ph .bar0::before { content: ""; order: 1; width: 84px; height: 22px; border-radius: 99px; background: #000; }
+.ph .bar0 span { order: 0; }
+.ph .bar0::after { content: ""; order: 2; width: 22px; height: 10px; border-radius: 3px; border: 1px solid currentColor; background: linear-gradient(90deg, currentColor 70%, transparent 0) 2px/16px 6px no-repeat; }
+.ph .top { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-bottom: 1px solid var(--line); font: 500 16px/24px var(--sans); }
+.ph .sc { padding: 10px 18px 14px; display: grid; gap: 16px; flex: 1; align-content: start; grid-template-columns: minmax(0, 1fr); }
+.ph .h { display: flex; justify-content: space-between; font: 500 14px/20px var(--sans); padding-bottom: 6px; }
+.ph .list { border-top: 1px solid var(--line); }
+.ph .li { display: flex; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.ph .li .g { flex: 1; }
+.ph .li .g b, .ph .li .am b { display: block; font-weight: 500; font-size: 15px; line-height: 20px; }
+.ph .li small { display: block; font-size: 13px; line-height: 18px; color: var(--ink-2); }
+.ph .li .am { text-align: right; flex: none; }
+.ph .kv { display: grid; }
+.ph .kv div { display: flex; justify-content: space-between; gap: 16px; font-size: 15px; line-height: 22px; padding: 7px 0; border-top: 1px solid var(--line); }
+.ph .kv dt { color: var(--ink-2); }
+.ph .kv dd { font-weight: 500; text-align: right; }
+.ph .al { display: flex; gap: 10px; border-radius: 8px; padding: 12px 14px; font-size: 15px; line-height: 21px; }
+.ph .al b { font-weight: 600; display: block; }
+.ph .al .lk { white-space: nowrap; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.ph .al.w { background: var(--warning-soft); }
+.ph .al.w svg { color: var(--warning); margin-top: 1px; }
+.ph .who { display: flex; align-items: center; gap: 8px; font: 500 13px/18px var(--sans); color: var(--ai); }
+.ph .who::before { content: ""; width: 6px; height: 6px; background: currentColor; }
+.ph .aim { border-left: 1px solid var(--ai); padding-left: 14px; display: grid; gap: 8px; }
+.ph .aim p { font-size: 15px; line-height: 22px; }
+.ph .aim p.t-sec { font-size: 14px; line-height: 20px; }
+.ph .src { font-size: 13px; line-height: 18px; color: var(--ink-2); }
+.ph .aim p.src { font-size: 13px; line-height: 18px; }
+.ph .me { justify-self: end; margin-left: auto; background: var(--sunk); border-radius: 16px 16px 4px 16px; padding: 10px 14px; max-width: 86%; font-size: 15px; line-height: 22px; }
+.ph .ap { border: 1px solid var(--control); border-radius: 8px; background: var(--surface); padding: 16px; display: grid; gap: 12px; }
+.ph .ap h4 { margin: 0; font: 400 20px/26px var(--serif); letter-spacing: -0.01em; }
+.ph .go { display: grid; gap: 8px; grid-template-columns: 1fr 1fr; }
+.ph .go .p { grid-column: 1 / -1; }
+.ph .btn { font: 500 16px/24px var(--sans); min-height: 44px; padding: 9px 10px; border-radius: 999px; border: 1px solid transparent; color: var(--ink); display: inline-flex; align-items: center; justify-content: center; }
+.ph .btn.p { background: var(--ink); color: var(--bg); }
+.ph .btn.s { border-color: var(--control); }
+.ph .btn.q { text-decoration: underline; text-underline-offset: 4px; }
+.ph .bar { height: 8px; border-radius: 4px; background: var(--sunk); position: relative; margin: 8px 0; }
+.ph .bar i { position: absolute; inset: 0 auto 0 0; background: var(--ink); border-radius: 4px; }
+.ph .bar.g i { background: var(--positive); }
+.ph .st { display: flex; gap: 6px; align-items: center; font-size: 14px; line-height: 20px; color: var(--ink-2); }
+.ph .st svg { width: 16px; height: 16px; }
+.ph .st.g { color: var(--positive); }
+.ph .cmp div { display: grid; grid-template-columns: 54px 1fr; gap: 10px; align-items: center; font-size: 14px; line-height: 20px; padding: 6px 0; }
+.ph .cmp i { display: block; height: 8px; border-radius: 4px; background: var(--control); }
+.ph .cmp .on i { background: var(--ink); }
+.ph .cmp .on { font-weight: 600; }
+.ph .cmp s { text-decoration: none; display: block; font-weight: 400; color: var(--ink-2); font-size: 13px; }
+.ph .comp { margin: 0 12px 10px; border: 1px solid var(--control); background: var(--surface); border-radius: 999px; display: flex; align-items: center; gap: 8px; padding: 5px 5px 5px 18px; font-size: 15px; color: var(--ink-2); }
+.ph .comp span { flex: 1; }
+.ph .comp i { width: 38px; height: 38px; border-radius: 99px; background: var(--ink); color: var(--bg); display: grid; place-items: center; }
+.ph .tabs { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); padding: 8px 6px 18px; text-align: center; font-size: 11px; line-height: 14px; color: var(--ink-2); background: var(--surface); }
+.ph .tabs span { display: grid; gap: 3px; justify-items: center; }
+.ph .tabs .on { color: var(--ink); font-weight: 600; }
+.ph .n { font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }

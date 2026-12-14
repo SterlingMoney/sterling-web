@@ -1,0 +1,107 @@
+---
+/**
+ * How it works: Connect, Ask, Draft changes.
+ * The steps scroll on the left; one phone stays pinned on the right and its screen
+ * changes to match the step being read. On narrow screens the phone pins above the text.
+ */
+import Phone from '@components/phone/Phone.astro';
+import ConnectAccounts from '@components/phone/screens/ConnectAccounts.astro';
+import AskAnswer from '@components/phone/screens/AskAnswer.astro';
+import DraftChange from '@components/phone/screens/DraftChange.astro';
+import { anchors } from '@config/site';
+import { howItWorks as copy, storyBeats } from '@content/story';
+---
+<section id={anchors.howItWorks} class="band night" aria-labelledby="how-title" data-steps>
+  <div class="band-in">
+    <div class="band-head how-head" data-reveal>
+      <p class="label">{copy.label}</p>
+      <h2 id="how-title">{copy.title}</h2>
+      <p class="lede">{copy.lede}</p>
+    </div>
+
+    <div class="how-grid">
+      <div class="how-stage">
+        <div class="how-phone">
+          {storyBeats.map((beat, i) => (
+            <div class="how-screen" data-screen={beat.id} data-active={i === 0 ? '' : undefined} aria-hidden={i === 0 ? 'false' : 'true'}>
+              <Phone label={beat.screenLabel} theme="day">
+                {beat.id === 'connect' && <ConnectAccounts />}
+                {beat.id === 'ask' && <AskAnswer />}
+                {beat.id === 'draft' && <DraftChange />}
+              </Phone>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="how-copy">
+        {storyBeats.map((beat) => (
+          <article class="how-step" data-step={beat.id} aria-labelledby={`step-${beat.id}`}>
+            <p class="how-name">{beat.name}</p>
+            <h3 id={`step-${beat.id}`}>{beat.title}</h3>
+            <p class="lede">{beat.body}</p>
+            <ul class="how-points">
+              {beat.points.map((point) => (
+                <li><svg class="how-tick" aria-hidden="true"><use href="#i-check" /></svg><span>{point}</span></li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initSteps } from '../../scripts/steps';
+  initSteps();
+</script>
+
+<style>
+  .how-head { justify-items: center; text-align: center; margin-inline: auto; }
+  .how-head .lede { text-align: center; }
+
+  .how-grid {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 420px);
+    gap: clamp(32px, 6vw, 96px); align-items: start;
+  }
+
+  /* Left: the steps. Each one is tall enough to hold the phone on its screen for a while. */
+  .how-copy { grid-column: 1; grid-row: 1; }
+  .how-step {
+    min-height: 78svh; display: grid; align-content: center; gap: 16px; max-width: 520px;
+    transition: opacity 300ms var(--ease-spring);
+  }
+  .how-name { font: 500 15px/20px var(--sans); color: var(--ai); }
+  .how-step h3 { font: 300 clamp(30px, 3.4vw, 44px)/1.1 var(--serif); letter-spacing: -0.02em; }
+  .how-points { list-style: none; margin: 8px 0 0; padding: 0; display: grid; border-top: 1px solid var(--line); }
+  .how-points li { display: flex; gap: 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); font: 400 16px/24px var(--sans); }
+  .how-tick { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--positive); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  :global(html[data-js]) .how-step:not([data-active]) { opacity: 0.32; }
+
+  /* Right: one phone, pinned; screens are stacked and cross-fade. */
+  .how-stage { grid-column: 2; grid-row: 1; position: sticky; top: calc(72px + max(24px, (100svh - 72px - var(--ph-h)) / 2)); --ph-h: min(660px, calc(100svh - 120px)); }
+  .how-phone { display: grid; }
+  .how-screen { grid-area: 1 / 1; transition: opacity 400ms var(--ease-spring), transform 400ms var(--ease-spring); }
+  .how-screen :global(.ph) { height: var(--ph-h); max-width: 340px; }
+  :global(html[data-js]) .how-screen:not([data-active]) { opacity: 0; transform: translateY(12px); pointer-events: none; }
+  :global(html:not([data-js])) .how-screen:not(:first-child) { display: none; }
+
+  @media (max-width: 900px) {
+    .how-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .how-stage {
+      grid-column: 1; position: sticky; top: 72px; z-index: 1; --ph-h: 42svh;
+      background: var(--bg); padding: 12px 0 8px;
+    }
+    /* A short fade under the pinned phone so text slides out of view softly. */
+    .how-stage::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 32px; background: linear-gradient(var(--bg), transparent); pointer-events: none; }
+    .how-screen :global(.ph) { max-width: 260px; font-size: 14px; }
+    .how-copy { grid-row: 2; }
+    .how-step { min-height: 62svh; align-content: start; padding-top: 24px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .how-step, .how-screen { transition: none; }
+    :global(html[data-js]) .how-screen:not([data-active]) { transform: none; }
+  }
+</style>

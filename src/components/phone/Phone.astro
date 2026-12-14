@@ -1,0 +1,18 @@
+---
+/**
+ * A phone frame holding one of the sample app screens.
+ * Decorative: screen readers get the caption from `label` instead of the screen's contents.
+ * `theme` sets the screen to light (day) or dark (night) whatever band it sits in.
+ */
+interface Props { label: string; theme?: 'day' | 'night'; class?: string }
+const { label, theme = 'night', class: extra = '' } = Astro.props;
+---
+<figure class:list={['phone', extra]} role="img" aria-label={label}>
+  <div class:list={['ph', theme]} aria-hidden="true">
+    <slot />
+  </div>
+</figure>
+
+<style>
+  .phone { margin: 0; width: 100%; }
+</style>

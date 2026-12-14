@@ -1,0 +1,23 @@
+---
+/**
+ * The Sterling silver star. Decorative: the link around it carries the accessible name.
+ * `id` keeps each star's gradient unique when more than one is on the page.
+ */
+interface Props { size?: number; id?: string }
+const { size = 32, id = 'star' } = Astro.props;
+const gradientId = `${id}-silver`;
+---
+<svg class="star" width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="var(--silver-hi)" />
+      <stop offset="0.5" stop-color="var(--silver)" />
+      <stop offset="1" stop-color="var(--silver-lo)" />
+    </linearGradient>
+  </defs>
+  <path d="M16 1C17 10 22 15 31 16C22 17 17 22 16 31C15 22 10 17 1 16C10 15 15 10 16 1Z" fill={`url(#${gradientId})`} stroke="var(--silver-edge)" stroke-width="0.8" />
+</svg>
+
+<style>
+  .star { display: block; flex: none; }
+</style>

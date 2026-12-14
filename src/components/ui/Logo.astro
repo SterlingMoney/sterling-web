@@ -1,0 +1,18 @@
+---
+/**
+ * Sterling's logo: the silver star with the name set in Literata beside it.
+ * Pass a unique `id` when the logo appears more than once on a page.
+ */
+import Star from './Star.astro';
+interface Props { size?: number; showName?: boolean; id?: string }
+const { size = 32, showName = true, id = 'logo' } = Astro.props;
+---
+<span class="logo">
+  <Star size={size} id={id} />
+  {showName && <span class="logo-name">Sterling</span>}
+</span>
+
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 10px; }
+  .logo-name { font: 400 20px/1 var(--serif); letter-spacing: -0.01em; color: var(--ink); }
+</style>

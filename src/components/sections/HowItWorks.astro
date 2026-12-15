@@ -14,9 +14,7 @@ import { howItWorks as copy, storyBeats } from '@content/story';
 <section id={anchors.howItWorks} class="band night" aria-labelledby="how-title" data-steps>
   <div class="band-in">
     <div class="band-head how-head" data-reveal>
-      <p class="label">{copy.label}</p>
       <h2 id="how-title">{copy.title}</h2>
-      <p class="lede">{copy.lede}</p>
     </div>
 
     <div class="how-grid">
@@ -27,7 +25,7 @@ import { howItWorks as copy, storyBeats } from '@content/story';
               <Phone label={beat.screenLabel} theme="day">
                 {beat.id === 'connect' && <ConnectAccounts />}
                 {beat.id === 'ask' && <AskAnswer />}
-                {beat.id === 'draft' && <DraftChange />}
+                {beat.id === 'stay a step ahead' && <DraftChange />}
               </Phone>
             </div>
           ))}

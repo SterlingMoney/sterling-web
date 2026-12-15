@@ -8,7 +8,7 @@ export const site = {
   description:
     'Sterling is a personal finance assistant for Canadians. Gain clarity over your finances, ask AI for answers and edits.',
   contactEmail: 'team@sterlingmoney.ca',
-  location: 'Calgary, Canada',
+  location: 'Canadian 🍁',
 } as const;
 
 export type NavLink = { label: string; href: string };

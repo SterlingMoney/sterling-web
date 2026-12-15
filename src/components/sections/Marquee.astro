@@ -1,35 +1,62 @@
 ---
 /**
- * An endless, slow strip of short promises. Screen readers get the list once;
- * the duplicate that makes the loop seamless is hidden from them.
- * With reduced motion, the strip stands still and wraps instead.
+ * An endless, slow strip of short promises, laid over the bottom of the hero.
+ *
+ * Seamless loop, worked out at build time: one copy repeats the items until it is
+ * wider than the widest screen we support, then the copy is rendered twice and the
+ * track slides from 0 to -50%. At any moment at least one full copy fills the view.
+ *
+ * Screen readers get the items once, from a hidden list; both moving copies are aria-hidden.
+ * With reduced motion the strip stands still: one copy, clipped, on a single line.
  */
 interface Props { items: string[] }
 const { items } = Astro.props;
+
+/** Widest screen the strip must cover without a gap. */
+const MAX_SCREEN_PX = 2560;
+/** Deliberately low estimates, so the copy is always at least this wide in practice. */
+const MIN_CHAR_PX = 6; // 15px TASA Orbiter averages well above 6px a character
+const MIN_GAP_PX = 40; // the smallest value of the gap clamp below
+/** Scroll speed, so a longer copy takes proportionally longer and the pace stays the same. */
+const PX_PER_SECOND = 40;
+
+const setWidth = items.reduce((sum, item) => sum + Array.from(item).length * MIN_CHAR_PX + MIN_GAP_PX, 0);
+const repeats = Math.max(1, Math.ceil(MAX_SCREEN_PX / Math.max(setWidth, 1)) + 1);
+const copy = Array.from({ length: repeats }, () => items).flat();
+// Real items are wider than the estimate, so this errs on the slow side; that suits a quiet strip.
+const duration = Math.round((setWidth * repeats * 1.5) / PX_PER_SECOND);
 ---
 <div class="marquee" data-marquee>
   <h2 class="visually-hidden">What Sterling promises</h2>
-  <div class="marquee-track">
+  <ul class="visually-hidden">
+    {items.map((item) => <li>{item}</li>)}
+  </ul>
+  <div class="marquee-track" aria-hidden="true" style={`--marquee-duration:${duration}s`}>
     <ul class="marquee-list">
-      {items.map((item) => <li>{item}</li>)}
+      {copy.map((item) => <li>{item}</li>)}
     </ul>
-    <ul class="marquee-list" aria-hidden="true">
-      {items.map((item) => <li>{item}</li>)}
+    <ul class="marquee-list">
+      {copy.map((item) => <li>{item}</li>)}
     </ul>
   </div>
 </div>
 
 <style>
-  .marquee { border-top: 1px solid var(--line); overflow: hidden; padding-block: 22px; }
-  .marquee-track { display: flex; width: max-content; animation: marquee 48s linear infinite; }
+  .marquee {
+    --marquee-gap: clamp(40px, 5vw, 80px);
+    overflow: hidden;
+    padding-block: 22px;
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .marquee-track { display: flex; width: max-content; animation: marquee var(--marquee-duration, 120s) linear infinite; }
   .marquee:hover .marquee-track { animation-play-state: paused; }
-  .marquee-list { display: flex; list-style: none; margin: 0; padding: 0; }
-  .marquee-list li { display: flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap; font: 400 15px/24px var(--sans); color: var(--ink-2); }
-  .marquee-list li::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--control); }
+  /* The trailing padding equals the gap, so the join between the two copies looks like any other gap. */
+  .marquee-list { display: flex; gap: var(--marquee-gap); padding: 0 var(--marquee-gap) 0 0; margin: 0; list-style: none; flex: none; }
+  .marquee-list li { white-space: nowrap; font: 400 15px/24px var(--sans); color: var(--ink-2); }
   @keyframes marquee { to { transform: translateX(-50%); } }
   @media (prefers-reduced-motion: reduce) {
-    .marquee-track { animation: none; width: auto; padding-inline: var(--edge); }
-    .marquee-list { flex-wrap: wrap; row-gap: 8px; }
-    .marquee-list[aria-hidden="true"] { display: none; }
+    .marquee-track { animation: none; padding-left: var(--edge-wide); }
+    .marquee-list + .marquee-list { display: none; }
   }
 </style>

@@ -53,6 +53,9 @@
   --space-64: 64px;
   --band-pad: clamp(56px, 7vw, 112px);
   --edge: max(5vw, 16px);
+  /* Full-width inset shared by the nav and the hero, so their left and right edges line up */
+  --edge-wide: clamp(20px, 3vw, 48px);
+  --nav-height: 72px;
   --content-max: 1240px;
 
   /* Corners: 4 bars and tags, 8 cards and inputs, 16 sheets, pill buttons */

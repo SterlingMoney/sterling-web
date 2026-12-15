@@ -16,7 +16,7 @@ import Icons from '@components/ui/Icons.astro';
 import { site } from '@config/site';
 
 interface Props { title?: string; description?: string }
-const { title = `${site.name}: your money coach`, description = site.description } = Astro.props;
+const { title = `${site.name}: Personal Finance Assistant`, description = site.description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).toString();
 ---
 <!doctype html>

@@ -1,7 +1,9 @@
 ---
 /**
- * Hero: a dark band with the headline on the left and the app on the right,
- * ending in the scrolling strip of what Sterling promises.
+ * Hero: a full-width dark band filling the first screen, with the headline on the left
+ * and the app on the right. The scrolling strip of promises lies over its bottom edge.
+ * The band is full width; the headline and the phone sit in a centred block inside it,
+ * each centred vertically in the space above the strip.
  */
 import Button from '@components/ui/Button.astro';
 import Phone from '@components/phone/Phone.astro';
@@ -18,7 +20,8 @@ import { hero, propositions } from '@content/home';
         <svg class="pill-icon" width="16" height="16" aria-hidden="true"><use href="#i-arrow" /></svg>
       </a>
       <h1 id="hero-title" data-reveal style="--reveal-delay:100ms">
-        {hero.titleLead} <span class="hero-tail">{hero.titleTail}</span>
+        <span class="hero-line">{hero.titleLead}</span>
+        <span class="hero-line hero-tail">{hero.titleTail}</span>
       </h1>
       <p class="lede" data-reveal style="--reveal-delay:200ms">{hero.body}</p>
       <div class="hero-actions" data-reveal style="--reveal-delay:200ms">
@@ -30,30 +33,61 @@ import { hero, propositions } from '@content/home';
       <Phone label={hero.screenLabel} theme="night"><HomeBrief /></Phone>
     </div>
   </div>
-  <Marquee items={propositions} />
+  <div class="hero-strip"><Marquee items={propositions} /></div>
 </section>
 
 <style>
-  .hero { border-top: 0; padding-top: 24px; overflow: hidden; }
-  .hero-in {
-    max-width: var(--content-max); margin-inline: auto; padding-inline: var(--edge);
-    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 48px; align-items: center;
-    height: clamp(520px, calc(100svh - 72px - 24px - 70px), 720px);
+  .hero {
+    --strip-h: 68px;
+    position: relative; border-top: 0; overflow: hidden;
+    min-height: calc(100svh - var(--nav-height));
+    display: grid; grid-template-rows: minmax(0, 1fr);
   }
-  .hero-copy { display: grid; gap: 24px; justify-items: start; border-left: 1px solid var(--line); padding-left: clamp(16px, 2.6vw, 40px); }
+  /* A centred block with the same margin on both sides: headline on the left, phone on the right. */
+  .hero-in {
+    --hero-margin: clamp(20px, 6vw, 120px);
+    width: 100%; max-width: calc(1440px + 2 * var(--hero-margin)); margin-inline: auto;
+    padding-inline: var(--hero-margin);
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(32px, 4vw, 64px);
+  }
+  .hero-copy {
+    display: grid; gap: 24px; justify-items: start; align-self: center;
+    border-left: 1px solid var(--line); padding-left: clamp(16px, 2vw, 32px);
+    margin-block: 24px calc(var(--strip-h) + 24px); /* centred in the space above the strip */
+  }
   .hero-pill {
     display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 14px;
     border: 1px solid var(--line); border-radius: var(--radius-pill); font: 500 13px/18px var(--sans);
     color: var(--ink); text-decoration: none; background: var(--surface);
   }
   .pill-icon { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-  .hero h1 { max-width: 13em; font-size: clamp(40px, 4.8vw, 64px); }
+  .hero h1 { max-width: none; font-size: clamp(36px, 4.6vw, 76px); line-height: 1.04; letter-spacing: -0.02em; }
+  .hero-line { display: block; }
   .hero-tail { color: var(--ink-2); }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-  .hero-visual { align-self: stretch; padding-top: 32px; height: 100%; display: flex; align-items: flex-start; justify-content: center; overflow: hidden; mask-image: linear-gradient(#000 82%, transparent); -webkit-mask-image: linear-gradient(#000 82%, transparent); }
-  .hero-visual :global(.ph) { max-width: 340px; }
+  /* The phone is centred in the space above the strip, level with the headline block. If the screen is too short
+     for it, it starts at the top and fades out just before the strip. contain: size stops a tall
+     phone from stretching the hero past the first screen: it is cropped instead. */
+  .hero-visual {
+    --phone-w: min(360px, 28vw);
+    contain: size; width: var(--phone-w); align-self: stretch; padding: 24px 0 calc(var(--strip-h) + 24px); overflow: hidden;
+    display: flex; justify-content: center; align-items: flex-start; align-items: safe center;
+    mask-image: linear-gradient(#000 calc(100% - var(--strip-h) - 24px), transparent calc(100% - var(--strip-h)));
+    -webkit-mask-image: linear-gradient(#000 calc(100% - var(--strip-h) - 24px), transparent calc(100% - var(--strip-h)));
+  }
+  .hero-visual :global(.ph) { width: var(--phone-w); max-width: 360px; margin: 0; flex: none; }
+  .hero-strip { position: absolute; inset: auto 0 0 0; z-index: 1; }
+  @media (min-width: 1024px) {
+    .hero-line { white-space: nowrap; }
+  }
   @media (max-width: 900px) {
-    .hero-in { grid-template-columns: minmax(0, 1fr); height: auto; padding-block: 24px 0; }
-    .hero-visual { height: 480px; }
+    .hero-in { grid-template-columns: minmax(0, 1fr); padding-top: 24px; }
+    .hero-copy { margin-block: 0; }
+    .hero-visual {
+      contain: none; width: auto; height: clamp(320px, 52svh, 480px); padding: 32px 0 var(--strip-h); align-items: flex-start;
+      mask-image: linear-gradient(#000 calc(100% - var(--strip-h) - 140px), transparent calc(100% - var(--strip-h)));
+      -webkit-mask-image: linear-gradient(#000 calc(100% - var(--strip-h) - 140px), transparent calc(100% - var(--strip-h)));
+    }
+    .hero-visual :global(.ph) { width: 100%; max-width: 340px; margin-inline: auto; }
   }
 </style>

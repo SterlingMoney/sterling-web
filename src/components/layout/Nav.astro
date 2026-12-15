@@ -6,14 +6,16 @@ import { primaryNav, waitlistCta } from '@config/site';
 <header class="nav night" data-nav>
   <div class="nav-inner">
     <a href="/" class="nav-home" aria-label="Sterling home" data-star-link><Logo size={32} id="nav-star" /></a>
-    <nav aria-label="Main">
+    <nav class="nav-centre" aria-label="Main">
       <ul class="nav-links">
         {primaryNav.map((link) => (
-          <li class="nav-link-item"><a class="st-link" href={link.href}>{link.label}</a></li>
+          <li><a class="st-link" href={link.href}>{link.label}</a></li>
         ))}
-        <li><Button href={waitlistCta.href} variant="primary" size="sm" data-nav-cta>{waitlistCta.label}</Button></li>
       </ul>
     </nav>
+    <div class="nav-end">
+      <Button href={waitlistCta.href} variant="primary" size="sm" data-nav-cta>{waitlistCta.label}</Button>
+    </div>
   </div>
 </header>
 
@@ -25,10 +27,11 @@ import { primaryNav, waitlistCta } from '@config/site';
 </script>
 
 <style>
-  .nav { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid transparent; transition: border-color 200ms; }
+  .nav { position: sticky; top: 0; z-index: 50; height: var(--nav-height); border-bottom: 1px solid transparent; transition: border-color 200ms; }
   .nav[data-scrolled] { border-bottom-color: var(--line); }
-  .nav-inner { max-width: calc(var(--content-max) + 2 * var(--edge)); margin-inline: auto; padding-inline: var(--edge); height: 72px; display: flex; align-items: center; justify-content: space-between; }
-  .nav-home { display: inline-flex; min-height: 44px; align-items: center; text-decoration: none; }
+  /* Three parts: logo, links centred in the viewport, button. Equal 1fr sides keep the links truly centred. */
+  .nav-inner { padding-inline: var(--edge-wide); height: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; }
+  .nav-home { grid-column: 1; justify-self: start; display: inline-flex; min-height: 44px; align-items: center; text-decoration: none; }
   /* The star tilts on hover and shines when clicked (see scripts/star.ts). */
   .nav-home :global(.star) { transition: transform 200ms var(--ease-spring); }
   .nav-home:hover :global(.star) { transform: rotate(12deg); }
@@ -39,9 +42,10 @@ import { primaryNav, waitlistCta } from '@config/site';
     100% { transform: scale(1) rotate(90deg); filter: brightness(1); }
   }
   .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; margin: 0; padding: 0; }
+  .nav-end { grid-column: 3; justify-self: end; }
   [data-nav-cta] { transition: opacity 200ms, visibility 200ms; }
   [data-nav-cta][data-hidden] { opacity: 0; visibility: hidden; }
-  @media (max-width: 760px) { .nav-link-item { display: none; } }
+  @media (max-width: 760px) { .nav-centre { display: none; } }
   @media (prefers-reduced-motion: reduce) {
     .nav-home:hover :global(.star) { transform: none; }
     .nav-home.is-shining :global(.star) { animation: none; }

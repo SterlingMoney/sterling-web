@@ -1,43 +1,151 @@
 ---
 import Button from '@components/ui/Button.astro';
 import { anchors, waitlistCta } from '@config/site';
-import { plans, annualSavings, getPlan } from '@domain/pricing';
+import { annualSavings, getPlan } from '@domain/pricing';
 import { formatCad } from '@domain/money';
+import { pricingCopy as copy, planCards, planFeatures } from '@content/pricing';
 
-const saving = annualSavings(getPlan('core-monthly'), getPlan('core-annual'));
+const student = getPlan('student-monthly');
+const coreMonthly = getPlan('core-monthly');
+const coreAnnual = getPlan('core-annual');
+const saving = copy.annualSaving.replace('{amount}', formatCad(annualSavings(coreMonthly, coreAnnual)));
+
+// Until the app is live, the trial buttons lead to the waitlist.
+const ctaHref = waitlistCta.href;
 ---
-<section id={anchors.pricing} class="band night" aria-labelledby="pricing-title">
+<section id={anchors.pricing} class="band night" aria-labelledby="pricing-title" data-pricing data-billing="monthly">
   <div class="band-in">
     <div class="band-head" data-reveal>
-      <p class="label">Pricing</p>
-      <h2 id="pricing-title">One app, every feature. Students pay less.</h2>
-      <p class="lede">Prices in Canadian dollars. Student pricing needs proof that you’re enrolled.</p>
+      <p class="label">{copy.label}</p>
+      <h2 id="pricing-title">{copy.title}</h2>
+      <p class="lede">{copy.lede}</p>
     </div>
+
+    <div class="billing" data-reveal>
+      <div class="billing-toggle" role="radiogroup" aria-label={copy.billingLabel}>
+        <button type="button" role="radio" aria-checked="true" tabindex="0" data-billing-option="monthly">{copy.monthly}</button>
+        <button type="button" role="radio" aria-checked="false" tabindex="-1" data-billing-option="annual">{copy.annual}</button>
+      </div>
+    </div>
+
     <ul class="plans">
-      {plans.map((plan, i) => (
-        <li class="plan" data-reveal style={`--reveal-delay:${i * 100}ms`}>
-          <div class="plan-top">
-            <h3>{plan.name}</h3>
-            {plan.requiresStudentVerification && <span class="st-badge">For students</span>}
-          </div>
-          <p><span class="figure">{formatCad(plan.price)}</span><span class="sm"> /{plan.period}</span></p>
-          <p class="sm">{plan.audience}</p>
-          {plan.id === 'core-annual' && <p class="sm saving">Saves {formatCad(saving)} a year</p>}
-        </li>
-      ))}
+      <li class="plan" data-reveal style="--reveal-delay:0ms">
+        <div class="plan-top">
+          <h3>{planCards.student.name}</h3>
+          <span class="st-badge">For students</span>
+        </div>
+        <p><span class="figure">{formatCad(student.price)}</span><span class="sm"> / {student.period}</span></p>
+        <p class="sm">{copy.billedMonthly}</p>
+        <p class="sm">{planCards.student.audience}</p>
+        <div><Button href={ctaHref}>{copy.cta}</Button></div>
+      </li>
+      <li class="plan" data-reveal style="--reveal-delay:100ms">
+        <div class="plan-top">
+          <h3>{planCards.core.name}</h3>
+          <span class="st-badge" data-when="annual">{copy.annualTag}</span>
+        </div>
+        <p class="swap">
+          <span data-when="monthly"><span class="figure">{formatCad(coreMonthly.price)}</span><span class="sm"> / {coreMonthly.period}</span></span>
+          <span data-when="annual"><span class="figure">{formatCad(coreAnnual.price)}</span><span class="sm"> / {coreAnnual.period}</span></span>
+        </p>
+        <p class="sm swap">
+          <span data-when="monthly">{copy.billedMonthly}</span>
+          <span data-when="annual" class="saving">{saving}</span>
+        </p>
+        <p class="sm">{planCards.core.audience}</p>
+        <div><Button href={ctaHref}>{copy.cta}</Button></div>
+      </li>
     </ul>
-    <div data-reveal><Button href={waitlistCta.href}>{waitlistCta.label}</Button></div>
+
+    <p class="sm fine-print" data-reveal>{copy.finePrint}</p>
+
+    <div class="features" data-reveal>
+      <h3 id="pricing-features-title">{copy.featuresTitle}</h3>
+      <ul class="feature-list" aria-labelledby="pricing-features-title">
+        {planFeatures.map((feature) => (
+          <li><svg class="feature-tick" aria-hidden="true"><use href="#i-check" /></svg><span>{feature}</span></li>
+        ))}
+      </ul>
+    </div>
   </div>
 </section>
 
+<script>
+  // Monthly / annual toggle: a radiogroup with roving focus. Only swaps which prices are visible.
+  document.querySelectorAll<HTMLElement>('[data-pricing]').forEach((section) => {
+    const options = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-billing-option]'));
+    const select = (index: number, focus: boolean) => {
+      options.forEach((option, i) => {
+        const on = i === index;
+        option.setAttribute('aria-checked', String(on));
+        option.tabIndex = on ? 0 : -1;
+      });
+      section.dataset.billing = options[index].dataset.billingOption;
+      if (focus) options[index].focus();
+    };
+    options.forEach((option, i) => {
+      option.addEventListener('click', () => select(i, false));
+      option.addEventListener('keydown', (event) => {
+        const last = options.length - 1;
+        const next: Record<string, number> = {
+          ArrowRight: i === last ? 0 : i + 1,
+          ArrowDown: i === last ? 0 : i + 1,
+          ArrowLeft: i === 0 ? last : i - 1,
+          ArrowUp: i === 0 ? last : i - 1,
+          Home: 0,
+          End: last,
+        };
+        if (!(event.key in next)) return;
+        event.preventDefault();
+        select(next[event.key], true);
+      });
+    });
+  });
+</script>
+
 <style>
-  .plans { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+  .billing { display: flex; }
+  .billing-toggle { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: var(--radius-pill); }
+  .billing-toggle button {
+    font: 500 15px/20px var(--sans);
+    min-height: 44px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--ink-2);
+    cursor: pointer;
+  }
+  .billing-toggle button:hover { color: var(--ink); }
+  .billing-toggle button[aria-checked="true"] { background: var(--ink); color: var(--bg); }
+  /* The toggle needs JavaScript; without it the monthly prices simply show. */
+  :global(html:not([data-js])) .billing { display: none; }
+
+  .plans { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
   .plan { display: grid; gap: 16px; align-content: start; padding: 28px 28px 8px 0; }
   .plan + .plan { border-left: 1px solid var(--line); padding-left: 28px; }
-  .plan-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .plan-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; }
   .saving { color: var(--positive); }
+
+  /* Both versions sit in the same cell, so switching never changes the card's size. */
+  .swap { display: grid; }
+  .swap > [data-when] { grid-area: 1 / 1; }
+  [data-pricing][data-billing="monthly"] [data-when="annual"],
+  [data-pricing][data-billing="annual"] [data-when="monthly"] { visibility: hidden; }
+
+  .fine-print { margin-top: calc(-1 * clamp(8px, 2vw, 24px)); }
+
+  .features { display: grid; gap: 16px; }
+  .feature-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; border-top: 1px solid var(--line); }
+  .feature-list li { display: flex; gap: 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); font: 400 16px/24px var(--sans); }
+  .feature-tick { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--positive); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
   @media (max-width: 860px) {
     .plans { grid-template-columns: minmax(0, 1fr); }
     .plan + .plan { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
+    .plan { padding-bottom: 28px; }
+  }
+  @media (max-width: 640px) {
+    .feature-list { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

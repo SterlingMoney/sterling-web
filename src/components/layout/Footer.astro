@@ -13,7 +13,7 @@ const year = new Date().getFullYear();
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="/" aria-label="Sterling home" class="footer-home"><Logo size={32} id="footer-star" /></a>
-        <p class="sm">Made in {site.location}</p>
+        <p class="sm">Proudly {site.location}</p>
       </div>
       {footerGroups.map((group) => (
         <nav class="footer-group" aria-label={group.title}>
@@ -26,7 +26,7 @@ const year = new Date().getFullYear();
     </div>
     <div class="footer-bottom">
       <p class="sm">© {year} Sterling</p>
-      <p class="sm">Sterling is a money coach, not a bank or a financial advisor. Bank connections are provided by Plaid.</p>
+      <p class="sm">Sterling is a personal finance app with an AI assistant, not a bank or a financial advisor. Bank connections are provided by Plaid.</p>
       {socials.length > 0 && (
         <ul class="footer-socials">
           {socials.map((s) => <li><a class="st-link" href={s.href} rel="me noopener" target="_blank">{s.label}</a></li>)}

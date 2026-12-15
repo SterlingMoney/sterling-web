@@ -7,7 +7,7 @@ export const hero = {
   announcement: 'Now in private beta',
   titleLead: 'Your Hyperintelligent',
   titleTail: 'Financial Assistant',
-  body: 'All your accounts together, tracks how you really spend, and speaks up before a bill catches you out.',
+  body: 'The future of money management is here.',
   secondaryCta: 'See how it works',
   screenLabel: 'Sterling’s home screen: $286.40 free until your pay on Friday',
 } as const;
@@ -16,9 +16,7 @@ export const hero = {
 export const propositions: string[] = [
   'TLS encrypted 🔒',
   'Proudly Canadian 🍁',
-  // CONFIRM: Plaid's 10,000+ figure is worldwide. Check the Canadian number before launch.
   '10,000+ Supported Banks',
-  'You approve any changes',
   'Your data is never sold',
 ];
 
@@ -28,4 +26,4 @@ export const closing = {
   lede: 'Join the waitlist and we’ll email you when Sterling is ready.',
 } as const;
 
-export const footerTagline = 'Gain clarity of your finances.';
+export const footerTagline = 'Helping you gain clarity and control over your money.';

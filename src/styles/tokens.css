@@ -5,8 +5,6 @@
  * Components use these variables, never raw hex codes.
  */
 :root {
-  color-scheme: light;
-
   /* Grounds and lines */
   --bg: light-dark(#F9F9F8, #0A0908);
   --surface: light-dark(#FFFFFF, #171615);
@@ -82,4 +80,15 @@
 html[data-theme="light"] .night:not(.ph) { color-scheme: light; }
 @media (prefers-color-scheme: light) {
   html:not([data-theme]) .night:not(.ph) { color-scheme: light; }
+}
+
+/*
+ * The canvas behind the page, seen when a trackpad or phone bounces past the top or bottom,
+ * takes the site theme so it matches the nav and footer (not the light <body>).
+ * Bands and <body> set their own scheme, so this changes nothing inside the page.
+ */
+html { color-scheme: dark; background: var(--bg); }
+html[data-theme="light"] { color-scheme: light; }
+@media (prefers-color-scheme: light) {
+  html:not([data-theme]) { color-scheme: light; }
 }

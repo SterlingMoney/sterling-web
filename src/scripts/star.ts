@@ -1,14 +1,15 @@
 /**
- * Silver star: shines when clicked, then goes home.
- * On the home page it scrolls to the top instead of reloading.
+ * Silver star links (the nav logo and the dot on the footer wordmark's "i"):
+ * shine when clicked, then go home. On the home page they scroll to the top instead of reloading.
  */
 const SHINE_MS = 600;
 
 export function initStarLink(): void {
-  const link = document.querySelector<HTMLAnchorElement>('[data-star-link]');
-  if (!link) return;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll<HTMLAnchorElement>('[data-star-link]').forEach((link) => bindStarLink(link, reduceMotion));
+}
 
+function bindStarLink(link: HTMLAnchorElement, reduceMotion: MediaQueryList): void {
   link.addEventListener('click', (event) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
     const onHome = window.location.pathname === '/';

@@ -53,3 +53,18 @@
 .st-badge-ai { background: var(--ai-soft); color: var(--ai); }
 
 @media (prefers-reduced-motion: reduce) { .st-btn { transition: none; } }
+
+/* Star links (nav logo, the dot on the footer wordmark's "i"): the star tilts on hover and
+   shines when clicked, then goes home. Behaviour in scripts/star.ts. */
+[data-star-link] .star { transition: transform 200ms var(--ease-spring); }
+[data-star-link]:hover .star { transform: rotate(12deg); }
+[data-star-link].is-shining .star { animation: star-shine 600ms cubic-bezier(0.24, 0.97, 0.64, 1); }
+@keyframes star-shine {
+  0% { transform: scale(1) rotate(0); filter: brightness(1); }
+  40% { transform: scale(1.12) rotate(45deg); filter: brightness(1.35) drop-shadow(0 0 6px var(--silver-hi)); }
+  100% { transform: scale(1) rotate(90deg); filter: brightness(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-star-link]:hover .star { transform: none; }
+  [data-star-link].is-shining .star { animation: none; }
+}

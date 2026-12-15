@@ -39,15 +39,7 @@ import { primaryNav, waitlistCta } from '@config/site';
   /* Three parts: logo, links centred in the viewport, button. Equal 1fr sides keep the links truly centred. */
   .nav-inner { padding-inline: var(--edge-wide); height: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; }
   .nav-home { grid-column: 1; justify-self: start; display: inline-flex; min-height: 44px; align-items: center; text-decoration: none; }
-  /* The star tilts on hover and shines when clicked (see scripts/star.ts). */
-  .nav-home :global(.star) { transition: transform 200ms var(--ease-spring); }
-  .nav-home:hover :global(.star) { transform: rotate(12deg); }
-  .nav-home.is-shining :global(.star) { animation: star-shine 600ms cubic-bezier(0.24, 0.97, 0.64, 1); }
-  @keyframes star-shine {
-    0% { transform: scale(1) rotate(0); filter: brightness(1); }
-    40% { transform: scale(1.12) rotate(45deg); filter: brightness(1.35) drop-shadow(0 0 6px #ffffff); }
-    100% { transform: scale(1) rotate(90deg); filter: brightness(1); }
-  }
+  /* The star's hover tilt and click shine live in components.css, shared with the footer wordmark. */
   .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; margin: 0; padding: 0; }
   .nav-end { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: 8px; }
   /* Light / dark switch: shows a moon in dark mode and a sun in light mode. */
@@ -70,8 +62,6 @@ import { primaryNav, waitlistCta } from '@config/site';
     .nav-end { grid-column: 2; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .nav-home:hover :global(.star) { transform: none; }
-    .nav-home.is-shining :global(.star) { animation: none; }
     .theme-toggle { transition: none; }
   }
 </style>

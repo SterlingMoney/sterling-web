@@ -14,6 +14,11 @@ import { primaryNav, waitlistCta } from '@config/site';
       </ul>
     </nav>
     <div class="nav-end">
+      <!-- aria-pressed says whether dark mode is on; set by scripts/theme.ts. -->
+      <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="true" title="Switch between light and dark" data-theme-toggle>
+        <svg class="theme-icon theme-icon-moon" width="20" height="20" aria-hidden="true"><use href="#i-moon" /></svg>
+        <svg class="theme-icon theme-icon-sun" width="20" height="20" aria-hidden="true"><use href="#i-sun" /></svg>
+      </button>
       <Button href={waitlistCta.href} variant="primary" size="sm" data-nav-cta>{waitlistCta.label}</Button>
     </div>
   </div>
@@ -22,8 +27,10 @@ import { primaryNav, waitlistCta } from '@config/site';
 <script>
   import { initNavCta } from '../../scripts/nav';
   import { initStarLink } from '../../scripts/star';
+  import { initThemeToggle } from '../../scripts/theme';
   initNavCta();
   initStarLink();
+  initThemeToggle();
 </script>
 
 <style>
@@ -42,12 +49,29 @@ import { primaryNav, waitlistCta } from '@config/site';
     100% { transform: scale(1) rotate(90deg); filter: brightness(1); }
   }
   .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; margin: 0; padding: 0; }
-  .nav-end { grid-column: 3; justify-self: end; }
+  .nav-end { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: 8px; }
+  /* Light / dark switch: shows a moon in dark mode and a sun in light mode. */
+  .theme-toggle {
+    width: 44px; height: 44px; flex: none; display: inline-grid; place-items: center;
+    border: 1px solid var(--line); border-radius: var(--radius-pill); background: transparent; color: var(--ink-2); cursor: pointer;
+    transition: color 200ms, border-color 200ms;
+  }
+  .theme-toggle:hover { color: var(--ink); border-color: var(--control); }
+  .theme-icon { grid-area: 1 / 1; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  :global(html[data-theme="light"]) .theme-icon-moon,
+  :global(html:not([data-theme="light"])) .theme-icon-sun { visibility: hidden; }
+  /* The toggle needs JavaScript; without it the site simply follows the system setting. */
+  :global(html:not([data-js])) .theme-toggle { display: none; }
   [data-nav-cta] { transition: opacity 200ms, visibility 200ms; }
   [data-nav-cta][data-hidden] { opacity: 0; visibility: hidden; }
-  @media (max-width: 760px) { .nav-centre { display: none; } }
+  @media (max-width: 760px) {
+    .nav-centre { display: none; }
+    .nav-inner { grid-template-columns: auto 1fr; gap: 12px; }
+    .nav-end { grid-column: 2; }
+  }
   @media (prefers-reduced-motion: reduce) {
     .nav-home:hover :global(.star) { transform: none; }
     .nav-home.is-shining :global(.star) { animation: none; }
+    .theme-toggle { transition: none; }
   }
 </style>

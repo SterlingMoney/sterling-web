@@ -29,12 +29,25 @@ const canonical = new URL(Astro.url.pathname, site.url).toString();
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#0A0908" />
+    <meta name="theme-color" content="#0A0908" data-theme-color />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <script is:inline>document.documentElement.setAttribute('data-js', '');</script>
+    <!-- Theme before first paint, so the page never flashes the wrong colours. Keep in step with src/scripts/theme.ts. -->
+    <script is:inline>
+      (function () {
+        var stored = null;
+        try { stored = localStorage.getItem('sterling-theme'); } catch (e) {}
+        var theme = stored === 'light' || stored === 'dark' ? stored
+          : window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+        // Browser UI colour: the --bg token's light and dark values.
+        var meta = document.querySelector('meta[data-theme-color]');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#F9F9F8' : '#0A0908');
+      })();
+    </script>
   </head>
   <body class="day">
     <Icons />

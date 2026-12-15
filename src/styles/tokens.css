@@ -72,3 +72,14 @@
 .day { color-scheme: light; }
 .night { color-scheme: dark; }
 .day, .night { background: var(--bg); color: var(--ink); }
+
+/*
+ * Site theme. Dark is the designed default; in light mode the dark bands turn light too.
+ * <html data-theme> is set before first paint (BaseLayout) from the visitor's choice,
+ * or from the system setting if they haven't chosen. Without JavaScript the system setting
+ * applies directly. Phone mockups (.ph) keep the theme they were given, like a real screenshot.
+ */
+html[data-theme="light"] .night:not(.ph) { color-scheme: light; }
+@media (prefers-color-scheme: light) {
+  html:not([data-theme]) .night:not(.ph) { color-scheme: light; }
+}
